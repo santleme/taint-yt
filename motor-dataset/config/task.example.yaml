@@ -1,0 +1,46 @@
+# Perfil de tarefa de exemplo. Requer o extra "task" (PyYAML); o mesmo conteúdo
+# em um arquivo .json funciona sem dependências extras. Chaves desconhecidas são
+# recusadas e os tipos não são convertidos (escreva números sem aspas).
+
+queries:
+  - pedestre atravessando rua com trânsito
+  - pedestrian crossing road traffic
+
+modalities: [image, video, text]
+
+# Casos parecidos com o alvo, mas que não servem.
+confusing_cases:
+  - pedestre esperando na calçada sem entrar na rua
+  - pessoa atravessando uma rua vazia
+
+limit_per_query: 50
+# allowed_licenses: [cc0, cc-by]
+min_score: 0.0
+min_width: 0
+min_height: 0
+max_duration_s: 1800
+video_kbps: 2500
+min_sample: 3
+target_useful_items: 200
+
+# Diversidade de fontes e auditoria aleatória reprodutível.
+max_per_domain: 100
+random_audit_fraction: 0.05
+audit_seed: auditoria-1
+
+# Tetos do orçamento; omita (ou use null) para não limitar.
+limits:
+  max_requests: 10000
+  max_transfer_bytes: 20000000000
+  max_storage_bytes: 20000000000
+  max_seconds: 14400
+  max_cost_usd: 10
+
+# Premissas das estimativas; as omitidas usam o padrão.
+assumptions:
+  failure_rate: 0.05
+  duplicate_rate: 0.1
+  acceptance_rate: 0.8
+  bandwidth_mbps: 100
+  concurrency: 8
+  max_requests_per_s: 10

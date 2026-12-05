@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "motor-dataset"
+version = "0.1.0"
+description = "Pesquisa e engenharia de datasets multimodais orientada por manifesto"
+requires-python = ">=3.11"
+dependencies = ["pyarrow>=15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml>=6"]
+task = ["pyyaml>=6"]
+video = ["yt-dlp>=2024.12.23"]
+
+[project.scripts]
+motor-dataset = "motor_dataset.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/motor_dataset"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
