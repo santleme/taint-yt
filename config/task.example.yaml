@@ -1,0 +1,42 @@
+schema_version: 1
+task_id: pedestrian-crossing-context
+
+target:
+  description: A pedestrian crossing a road while nearby traffic is moving.
+  positive_cues:
+    - A pedestrian enters or moves through the roadway.
+    - One or more vehicles are visible in the same event.
+  confusing_cases:
+    - A pedestrian waits at the curb without entering the road.
+    - A person crosses an empty street with no nearby traffic.
+    - Traffic moves while pedestrians remain on the sidewalk.
+  modalities:
+    - visual
+    - speech
+
+search:
+  queries:
+    - pedestre atravessando rua trânsito
+    - pedestrian crossing road traffic
+  caption_languages: [pt, en]
+  max_videos: 100
+  min_duration_seconds: 10
+  max_duration_seconds: 1800
+
+selection:
+  first_review_batch_size: 40
+  max_intervals_per_video: 5
+
+data_conditions:
+  natural_policy: record
+  observed_conditions:
+    - low_resolution
+    - motion_blur
+    - occlusion
+    - camera_shake
+    - low_light
+    - noisy_audio
+    - caption_mismatch
+  synthetic_perturbations:
+    enabled: false
+    families: []

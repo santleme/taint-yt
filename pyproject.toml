@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "taint-yt"
+version = "0.1.0"
+description = "Local-first curation of task-specific video examples"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7,<3",
+  "PyYAML>=6.0,<7",
+  "typer>=0.12,<1",
+  "rich>=13.7,<15",
+  "filelock>=3.14,<4",
+]
+
+[project.optional-dependencies]
+media = [
+  "yt-dlp>=2024.12.23",
+  "scenedetect[opencv]>=0.6.4,<1",
+]
+export = ["pyarrow>=16,<25"]
+vision = ["onnxruntime>=1.18,<2", "Pillow>=10,<13"]
+vectors = ["faiss-cpu>=1.8,<2"]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[project.scripts]
+taint-yt = "taint_yt.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/taint_yt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
